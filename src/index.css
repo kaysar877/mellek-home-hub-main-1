@@ -1,0 +1,268 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+    --primary: 262.1 83.3% 57.8%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 262.1 83.3% 57.8%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 263.4 70% 50.4%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 263.4 70% 50.4%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  h1 {
+    @apply text-2xl md:text-3xl lg:text-4xl;
+  }
+  h2 {
+    @apply text-xl md:text-2xl lg:text-3xl;
+  }
+  h3 {
+    @apply text-lg md:text-xl lg:text-2xl;
+  }
+
+  input, select, textarea {
+    font-size: max(16px, 1rem); /* Prevent zoom on iOS */
+  }
+
+  section {
+    @apply py-8 md:py-12;
+  }
+}
+
+@layer components {
+  /* Animation for the progress bar */
+  @keyframes progress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+  
+  .animate-progress {
+    animation: progress 2s linear forwards;
+  }
+  
+  /* Animation for slide up */
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s ease forwards;
+  }
+  
+  /* Animation for slide in from right */
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease forwards;
+  }
+  
+  /* Animation for fade in */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease forwards;
+  }
+  
+  /* Animation for icon drawing */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1000;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  .animate-draw {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 2s ease-in-out forwards;
+  }
+  
+  /* Animation for floating elements */
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  /* Animation for sliding in */
+  @keyframes slideIn {
+    from {
+      transform: translateX(-50px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  .animate-slide-in {
+    animation: slideIn 0.5s ease-out forwards;
+  }
+  
+  /* Utility class for hover scale effect */
+  .hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+  
+  /* Custom hover effect for buttons */
+  .transition-all-300 {
+    @apply transition-all duration-300;
+  }
+  
+  /* Mobile-specific utilities */
+  .mobile-padding {
+    @apply px-4 md:px-6;
+  }
+  
+  /* Improved card styling for all devices */
+  .responsive-card {
+    @apply rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg;
+  }
+  
+  /* Image gallery for property details */
+  .image-gallery {
+    @apply grid gap-2;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  
+  @screen md {
+    .image-gallery {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  }
+  
+  /* Better form layouts */
+  .form-grid {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+/* Mellek specific colors */
+:root {
+  --mellek-primary: #1a56db;
+  --mellek-secondary: #1e429f;
+  --mellek-dark: #0f172a;
+  --mellek-light: #f8fafc;
+  --mellek-gold: #e8a642;
+}
+
+.bg-mellek-primary {
+  background-color: var(--mellek-primary);
+}
+
+.bg-mellek-secondary {
+  background-color: var(--mellek-secondary);
+}
+
+.bg-mellek-gold {
+  background-color: var(--mellek-gold);
+}
+
+.text-mellek-primary {
+  color: var(--mellek-primary);
+}
+
+.text-mellek-secondary {
+  color: var(--mellek-secondary);
+}
+
+.text-mellek-dark {
+  color: var(--mellek-dark);
+}
+
+.text-mellek-gold {
+  color: var(--mellek-gold);
+}
+
+.border-mellek-primary {
+  border-color: var(--mellek-primary);
+}
+
+.border-mellek-gold {
+  border-color: var(--mellek-gold);
+}
+
+.font-heading {
+  font-family: 'Montserrat', sans-serif;
+}

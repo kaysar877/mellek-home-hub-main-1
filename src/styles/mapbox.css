@@ -1,0 +1,163 @@
+
+.custom-marker {
+  cursor: pointer;
+}
+
+.marker-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  background-color: #FF385C;
+  position: relative;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounce 0.3s ease-in-out;
+}
+
+.marker-pin::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.marker-pin span {
+  font-size: 10px;
+  color: white;
+  transform: rotate(45deg);
+  position: relative;
+  z-index: 1;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 24px;
+}
+
+.marker-popup {
+  padding: 5px;
+  min-width: 150px;
+}
+
+.marker-popup h3 {
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.marker-popup p {
+  margin: 2px 0;
+  font-size: 12px;
+}
+
+@keyframes bounce {
+  0% {
+    transform: rotate(-45deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-45deg) translateY(-5px);
+  }
+  100% {
+    transform: rotate(-45deg) translateY(0);
+  }
+}
+
+.mapboxgl-popup-content {
+  padding: 10px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Tunisia marker styling */
+.tunisia-marker .marker-pin {
+  background-color: #c5111c; /* Red from Tunisian flag */
+}
+
+.tunisia-marker-premium .marker-pin {
+  background-color: #c5111c; /* Red from Tunisian flag */
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #c5111c;
+}
+
+/* Tunisia flag colors for different property types */
+.tunisia-marker-sale .marker-pin {
+  background-color: #c5111c; /* Red from Tunisian flag */
+}
+
+.tunisia-marker-rent .marker-pin {
+  background-color: #007b7f; /* Teal green - Tunisian artisan color */
+}
+
+/* Tunisia boundary styling */
+.tunisia-boundary {
+  stroke: #c5111c;
+  stroke-width: 2;
+  stroke-opacity: 0.8;
+  fill: #f4f4f4;
+  fill-opacity: 0.1;
+}
+
+/* RTL support for Arabic */
+[dir="rtl"] .marker-pin {
+  transform: rotate(45deg);
+}
+
+[dir="rtl"] .marker-pin span {
+  transform: rotate(-45deg);
+}
+
+/* Highlighted areas */
+.highlighted-district {
+  fill: rgba(255, 56, 92, 0.1);
+  stroke: rgba(255, 56, 92, 0.6);
+  stroke-width: 1;
+  pointer-events: all;
+}
+
+.highlighted-district:hover {
+  fill: rgba(255, 56, 92, 0.2);
+  stroke: rgba(255, 56, 92, 0.8);
+  stroke-width: 2;
+}
+
+/* Arabic language support */
+.arabic-label {
+  font-family: 'Arial', sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .mapboxgl-ctrl-top-right {
+    top: 5px;
+    right: 5px;
+  }
+  
+  .mapboxgl-ctrl {
+    margin: 5px;
+  }
+  
+  .marker-pin {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .marker-pin::after {
+    width: 16px;
+    height: 16px;
+    top: 4px;
+    left: 4px;
+  }
+  
+  .marker-pin span {
+    font-size: 8px;
+    max-width: 20px;
+  }
+}
